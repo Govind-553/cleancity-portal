@@ -148,7 +148,7 @@ const Admin = () => {
   const handleValidateRecord = (recordId: number, isValid: boolean) => {
     // If using live data, call backend to update record
     if (useLiveData && adminToken) {
-      fetch(`http://localhost:3000/api/admin/validate/${recordId}`, {
+      fetch(`https://cleancity-portal.onrender.com/api/admin/validate/${recordId}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${adminToken}` },
         body: JSON.stringify({ action: isValid ? 'approve' : 'reject', notes: '' }),
