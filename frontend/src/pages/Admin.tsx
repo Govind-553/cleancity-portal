@@ -175,7 +175,7 @@ const Admin = () => {
   const handleExportCSV = () => {
     if (useLiveData && adminToken) {
       // initiate download
-      const url = `http://localhost:3000/api/admin/export`;
+      const url = `https://cleancity-portal.onrender.com/api/admin/export`;
       fetch(url, { headers: { Authorization: `Bearer ${adminToken}` } }).then(async (res) => {
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
@@ -206,7 +206,7 @@ const Admin = () => {
   const fetchPending = async () => {
     if (!useLiveData || !adminToken) return;
     try {
-      const res = await fetch('http://localhost:3000/api/admin/pending', { headers: { Authorization: `Bearer ${adminToken}` } });
+      const res = await fetch('https://cleancity-portal.onrender.com/api/admin/pending', { headers: { Authorization: `Bearer ${adminToken}` } });
       if (!res.ok) return;
       const data = await res.json();
       setPendingList(data);
@@ -239,7 +239,7 @@ const Admin = () => {
     }
     try {
       toast({ title: 'Generating report', description: 'This may take a few seconds.' });
-      const res = await fetch('http://localhost:3000/api/admin/report', {
+      const res = await fetch('https://cleancity-portal.onrender.com/api/admin/report', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
         body: JSON.stringify({})
