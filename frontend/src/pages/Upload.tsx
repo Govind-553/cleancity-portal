@@ -137,7 +137,7 @@ const Upload = () => {
     formData.append("lat", location.lat.toString());
     formData.append("lng", location.lng.toString());
 
-const response = await fetch("http://localhost:3000/api/upload", {
+const response = await fetch("https://cleancity-portal.onrender.com/api/upload", {
   method: "POST",
   body: formData,
   headers: {

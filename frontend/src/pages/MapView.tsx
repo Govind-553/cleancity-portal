@@ -116,7 +116,7 @@ const MapView: React.FC = () => {
   const fetchHotspots = async () => {
     try {
       // Use full URL if backend is on different port
-      const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+      const baseUrl = import.meta.env.VITE_API_URL || 'https://cleancity-portal.onrender.com';
       const url = `${baseUrl}/api/hotspots?validated=false&precision=3`;
       
       const res = await fetch(url);
